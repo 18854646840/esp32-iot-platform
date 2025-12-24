@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace必须和Mapper接口全类名一致 -->
+<mapper namespace="com.ieven.espTemperature.mapper.EspTemperatureDataMapper">
+    <!-- 插入语句，id和接口方法名一致 -->
+    <insert id="insert" parameterType="com.ieven.espTemperature.model.EspTemperatureData">
+        INSERT INTO esp_temperature_data (device_id, temperature, report_time)
+        VALUES (#{deviceId}, #{temperature}, #{reportTime})
+    </insert>
+
+    <select id="selectCurrentTemperature" resultType="java.math.BigDecimal">
+        SELECT temperature FROM esp_temperature_data WHERE device_id = #{deviceId}
+        ORDER BY report_time DESC limit 1
+    </select>
+
+    <select id="selectLatestTemperatures" resultType="com.ieven.espTemperature.api.dto.EspTemperatureDataDTO">
+        SELECT * FROM esp_temperature_data WHERE device_id = #{deviceId}
+        ORDER BY report_time DESC limit #{limit}
+    </select>
+
+</mapper>

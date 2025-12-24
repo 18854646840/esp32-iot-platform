@@ -1,0 +1,46 @@
+### IntelliJ IDEA ###
+out/
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.swp
+*.swo
+.env
+.env.local
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# ===== Java =====
+backend/target/
+backend/.mvn/
+backend/mvnw.cmd
+backend/mvnw
+backend/.gradle/
+backend/build/
+backend/out/
+backend/*.iml
+backend/nohup.out
+
+# ===== Node =====
+frontend/node_modules/
+frontend/dist/
+frontend/.npm/
+frontend/.pnpm-store/
+frontend/yarn.lock
+frontend/package-lock.json
+frontend/.env.*
+frontend/coverage/
+frontend/.eslintcache
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.env
+.pytest_cache/
+.ipynb_checkpoints/
+
